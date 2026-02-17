@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio: From Blind Spots to Real-Time Operations</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy-deep: #0a0e1a;
+  --navy-mid: #141b2d;
+  --navy-light: #1c2541;
+  --navy-surface: #182035;
+  --slate: #3a4a6b;
+  --silver: #8b95a8;
+  --pearl: #c8ced8;
+  --white: #f0f2f5;
+  --teal: #2dd4bf;
+  --teal-dim: rgba(45,212,191,0.12);
+  --teal-glow: rgba(45,212,191,0.06);
+  --accent: #4a7cff;
+  --accent-dim: rgba(74,124,255,0.12);
+  --red-soft: #ff6b6b;
+  --green-soft: #51cf66;
+  --amber: #ffc078;
+  --purple: #b197fc;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--navy-deep);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -15%;
+  right: -8%;
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, var(--teal-glow) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.2s forwards;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.15;
+  color: var(--white);
+  max-width: 750px;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.4s forwards;
+}
+
+.hero-subtitle {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--silver);
+  max-width: 580px;
+  line-height: 1.8;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.6s forwards;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 40px;
+  margin-top: 48px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.8s forwards;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meta-item .label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+.meta-item .value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--pearl);
+}
+
+/* ── SECTIONS ── */
+.section {
+  padding: 80px 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 16px;
+}
+
+.section h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-size: 32px;
+  margin-bottom: 24px;
+  color: var(--white);
+}
+
+.section p {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--silver);
+  max-width: 680px;
+  line-height: 1.85;
+  margin-bottom: 16px;
+}
+
+/* ── PROBLEM / SOLUTION ── */
+.split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 40px;
+}
+
+.card {
+  background: var(--navy-mid);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 14px;
+  padding: 36px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+
+.card.problem { border-left: 3px solid var(--red-soft); }
+.card.solution { border-left: 3px solid var(--teal); }
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.card.problem .card-icon { background: rgba(255,107,107,0.12); }
+.card.solution .card-icon { background: var(--teal-dim); }
+
+.card h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--pearl);
+}
+
+.card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.card ul li {
+  font-size: 13px;
+  color: var(--silver);
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  padding-left: 16px;
+  position: relative;
+  line-height: 1.6;
+}
+
+.card.problem ul li::before {
+  content: '✕';
+  position: absolute;
+  left: 0;
+  color: var(--red-soft);
+  font-size: 10px;
+  top: 10px;
+}
+
+.card.solution ul li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--teal);
+  font-size: 12px;
+  top: 8px;
+}
+
+/* ── LIVE DASHBOARD MOCKUP ── */
+.dashboard-section {
+  padding: 80px 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.dashboard-frame {
+  background: var(--navy-surface);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-top: 40px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.4);
+}
+
+.dash-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  background: var(--navy-mid);
+}
+
+.dash-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dash-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dash-dots span:first-child { background: var(--red-soft); }
+.dash-dots span:nth-child(2) { background: var(--amber); }
+.dash-dots span:nth-child(3) { background: var(--green-soft); }
+
+.dash-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--slate);
+  letter-spacing: 2px;
+}
+
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--green-soft);
+  letter-spacing: 1px;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green-soft);
+  animation: livePulse 2s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(81,207,102,0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(81,207,102,0); }
+}
+
+.dash-body {
+  padding: 24px;
+}
+
+/* Operations grid */
+.ops-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+}
+
+/* Left sidebar - team status */
+.team-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.team-header {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--slate);
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.team-member {
+  background: var(--navy-mid);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.member-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy-deep);
+}
+
+.member-avatar.a1 { background: var(--teal); }
+.member-avatar.a2 { background: var(--accent); }
+.member-avatar.a3 { background: var(--purple); }
+.member-avatar.a4 { background: var(--amber); }
+
+.member-info {
+  flex: 1;
+}
+
+.member-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--pearl);
+}
+
+.member-status {
+  font-size: 10px;
+  color: var(--slate);
+  margin-top: 2px;
+}
+
+.member-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.member-count-label {
+  font-size: 8px;
+  color: var(--slate);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Right panel - main ops view */
+.ops-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 16px;
+}
+
+.ops-card {
+  background: var(--navy-mid);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.ops-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.ops-card-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+.ops-card-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+}
+
+.badge-live { background: rgba(81,207,102,0.12); color: var(--green-soft); }
+.badge-alert { background: rgba(255,107,107,0.12); color: var(--red-soft); }
+
+/* Status bars */
+.status-bar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.status-bar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-bar-label {
+  font-size: 11px;
+  color: var(--silver);
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.status-bar-track {
+  flex: 1;
+  height: 8px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.status-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.fill-teal { background: var(--teal); }
+.fill-blue { background: var(--accent); }
+.fill-amber { background: var(--amber); }
+.fill-red { background: var(--red-soft); }
+
+.status-bar-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--pearl);
+  width: 32px;
+  text-align: right;
+}
+
+/* Condition grid */
+.condition-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.condition-chip {
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.condition-chip .count {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.condition-chip .cond-label {
+  font-size: 9px;
+  color: var(--silver);
+  margin-top: 2px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.chip-green { background: rgba(81,207,102,0.08); border: 1px solid rgba(81,207,102,0.12); }
+.chip-amber { background: rgba(255,192,120,0.08); border: 1px solid rgba(255,192,120,0.12); }
+.chip-red { background: rgba(255,107,107,0.08); border: 1px solid rgba(255,107,107,0.12); }
+
+/* Activity feed */
+.activity-feed {
+  grid-column: 1 / -1;
+}
+
+.feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.feed-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+.feed-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--slate);
+  width: 52px;
+  flex-shrink: 0;
+}
+
+.feed-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.feed-text {
+  font-size: 12px;
+  color: var(--silver);
+}
+
+/* ── PROCESS ── */
+.process-flow {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.process-step {
+  background: var(--navy-mid);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 12px;
+  padding: 28px;
+  transition: background 0.3s ease;
+}
+
+.process-step:hover { background: var(--navy-light); }
+
+.step-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--teal);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.process-step h4 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--pearl);
+  margin-bottom: 10px;
+}
+
+.process-step p {
+  font-size: 13px;
+  color: var(--slate);
+  line-height: 1.7;
+  max-width: none;
+}
+
+/* ── RESULTS ── */
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.result-card {
+  background: var(--navy-mid);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 14px;
+  padding: 28px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.result-card:hover { transform: translateY(-3px); }
+
+.result-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--teal);
+  margin-bottom: 4px;
+}
+
+.result-unit {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--slate);
+  margin-bottom: 10px;
+}
+
+.result-desc {
+  font-size: 12px;
+  color: var(--silver);
+  line-height: 1.6;
+}
+
+/* ── TECH ── */
+.tech-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.tech-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid;
+}
+
+.tech-tag.teal { background: var(--teal-dim); color: var(--teal); border-color: rgba(45,212,191,0.15); }
+.tech-tag.blue { background: var(--accent-dim); color: var(--accent); border-color: rgba(74,124,255,0.15); }
+
+/* ── NARRATIVE ── */
+.narrative-section {
+  padding: 80px 60px;
+  max-width: 800px;
+  margin: 0 auto;
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+
+.narrative-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-size: 28px;
+  margin-bottom: 32px;
+  color: var(--white);
+}
+
+.narrative-section p {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--silver);
+  max-width: 100%;
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+.narrative-section p strong {
+  color: var(--pearl);
+  font-weight: 500;
+}
+
+.pull-quote {
+  border-left: 3px solid var(--teal);
+  padding: 20px 28px;
+  margin: 36px 0;
+  background: var(--teal-glow);
+  border-radius: 0 10px 10px 0;
+}
+
+.pull-quote p {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--pearl);
+  font-style: italic;
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+/* ── COMPARISON TABLE ── */
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.comparison-table th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--slate);
+  text-align: left;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.comparison-table td {
+  font-size: 13px;
+  color: var(--silver);
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+.comparison-table tr:hover td {
+  background: rgba(255,255,255,0.02);
+}
+
+.val-before { color: var(--red-soft); }
+.val-after { color: var(--teal); }
+
+/* ── CTA ── */
+.cta-section {
+  padding: 80px 60px;
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+
+.cta-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+
+.cta-section p {
+  font-size: 15px;
+  color: var(--silver);
+  margin-bottom: 32px;
+}
+
+.cta-button {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 16px 40px;
+  background: var(--teal);
+  color: var(--navy-deep);
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+  background: #5ae0ce;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(45,212,191,0.3);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .hero, .section, .dashboard-section, .narrative-section, .cta-section { padding: 60px 28px; }
+  .split-grid, .process-flow { grid-template-columns: 1fr; }
+  .ops-grid { grid-template-columns: 1fr; }
+  .ops-main { grid-template-columns: 1fr; }
+  .results-grid { grid-template-columns: 1fr 1fr; }
+  .hero-meta { flex-direction: column; gap: 20px; }
+  .condition-grid { grid-template-columns: repeat(3, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════ HERO ════════════════ -->
+<section class="hero">
+  <div class="hero-label">Portfolio Case Study</div>
+  <h1>From Blind Spots to Real-Time Operations</h1>
+  <p class="hero-subtitle">How I built a live operational dashboard that gave a research team instant visibility into caseloads, workloads, and conditions — replacing guesswork with data they act on every day.</p>
+  <div class="hero-meta">
+    <div class="meta-item">
+      <span class="label">Industry</span>
+      <span class="value">Research Operations</span>
+    </div>
+    <div class="meta-item">
+      <span class="label">Focus</span>
+      <span class="value">Real-Time Caseload Monitoring</span>
+    </div>
+    <div class="meta-item">
+      <span class="label">Tools</span>
+      <span class="value">Python · SQL · Azure · Power BI</span>
+    </div>
+    <div class="meta-item">
+      <span class="label">Data Type</span>
+      <span class="value">Live Operational</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ PROBLEM / SOLUTION ════════════════ -->
+<section class="section">
+  <div class="section-label">01 — The Challenge</div>
+  <h2>The Team Was Operating Blind</h2>
+  <p>A specialized research group managing active caseloads had no centralized system to track who was handling what, current case conditions, or how workloads were distributed across their technician team. Supervisors relied on verbal check-ins and end-of-day paper logs — meaning they were always making decisions based on stale information.</p>
+
+  <div class="split-grid">
+    <div class="card problem">
+      <div class="card-header">
+        <div class="card-icon">✕</div>
+        <h3>Before</h3>
+      </div>
+      <ul>
+        <li>No centralized view of active cases or their current status</li>
+        <li>Workload distribution based on intuition, not data</li>
+        <li>Paper logs updated once per day — information was always stale</li>
+        <li>Supervisors couldn't identify emerging problems until they escalated</li>
+        <li>No documentation of process improvements or outcomes over time</li>
+      </ul>
+    </div>
+
+    <div class="card solution">
+      <div class="card-header">
+        <div class="card-icon">→</div>
+        <h3>After</h3>
+      </div>
+      <ul>
+        <li>Real-time dashboard showing every active case, condition, and assigned technician</li>
+        <li>Workload distribution visible at a glance — rebalancing happens proactively</li>
+        <li>Live data refresh throughout the day — no more stale reports</li>
+        <li>Early warning indicators flag emerging issues before they become problems</li>
+        <li>Full historical tracking enables documented process improvements</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ DASHBOARD MOCKUP ════════════════ -->
+<section class="dashboard-section">
+  <div class="section-label">02 — The Solution</div>
+  <h2>What I Built</h2>
+
+  <div class="dashboard-frame">
+    <div class="dash-toolbar">
+      <div class="dash-dots"><span></span><span></span><span></span></div>
+      <div class="dash-title">Operations Command — Live Monitoring</div>
+      <div class="live-indicator"><span class="live-dot"></span> LIVE</div>
+    </div>
+    <div class="dash-body">
+      <div class="ops-grid">
+        <!-- Left: Team Panel -->
+        <div class="team-panel">
+          <div class="team-header">Team Workload</div>
+          <div class="team-member">
+            <div class="member-avatar a1">MR</div>
+            <div class="member-info">
+              <div class="member-name">M. Rodriguez</div>
+              <div class="member-status">Active — Lab A</div>
+            </div>
+            <div style="text-align: right;">
+              <div class="member-count">8</div>
+              <div class="member-count-label">cases</div>
+            </div>
+          </div>
+          <div class="team-member">
+            <div class="member-avatar a2">JK</div>
+            <div class="member-info">
+              <div class="member-name">J. Kim</div>
+              <div class="member-status">Active — Lab B</div>
+            </div>
+            <div style="text-align: right;">
+              <div class="member-count">12</div>
+              <div class="member-count-label">cases</div>
+            </div>
+          </div>
+          <div class="team-member">
+            <div class="member-avatar a3">SP</div>
+            <div class="member-info">
+              <div class="member-name">S. Patel</div>
+              <div class="member-status">Active — Lab A</div>
+            </div>
+            <div style="text-align: right;">
+              <div class="member-count">6</div>
+              <div class="member-count-label">cases</div>
+            </div>
+          </div>
+          <div class="team-member">
+            <div class="member-avatar a4">TN</div>
+            <div class="member-info">
+              <div class="member-name">T. Nguyen</div>
+              <div class="member-status">Active — Lab C</div>
+            </div>
+            <div style="text-align: right;">
+              <div class="member-count">9</div>
+              <div class="member-count-label">cases</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Main Ops -->
+        <div class="ops-main">
+          <!-- Capacity -->
+          <div class="ops-card">
+            <div class="ops-card-header">
+              <div class="ops-card-title">Facility Capacity</div>
+              <span class="ops-card-badge badge-live">Live</span>
+            </div>
+            <div class="status-bar-group">
+              <div class="status-bar-item">
+                <span class="status-bar-label">Lab A</span>
+                <div class="status-bar-track"><div class="status-bar-fill fill-teal" style="width: 70%"></div></div>
+                <span class="status-bar-value">70%</span>
+              </div>
+              <div class="status-bar-item">
+                <span class="status-bar-label">Lab B</span>
+                <div class="status-bar-track"><div class="status-bar-fill fill-amber" style="width: 88%"></div></div>
+                <span class="status-bar-value">88%</span>
+              </div>
+              <div class="status-bar-item">
+                <span class="status-bar-label">Lab C</span>
+                <div class="status-bar-track"><div class="status-bar-fill fill-blue" style="width: 45%"></div></div>
+                <span class="status-bar-value">45%</span>
+              </div>
+              <div class="status-bar-item">
+                <span class="status-bar-label">Holding</span>
+                <div class="status-bar-track"><div class="status-bar-fill fill-red" style="width: 92%"></div></div>
+                <span class="status-bar-value">92%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conditions -->
+          <div class="ops-card">
+            <div class="ops-card-header">
+              <div class="ops-card-title">Case Conditions</div>
+              <span class="ops-card-badge badge-alert">2 Critical</span>
+            </div>
+            <div class="condition-grid">
+              <div class="condition-chip chip-green">
+                <div class="count">22</div>
+                <div class="cond-label">Stable</div>
+              </div>
+              <div class="condition-chip chip-amber">
+                <div class="count">11</div>
+                <div class="cond-label">Monitor</div>
+              </div>
+              <div class="condition-chip chip-red">
+                <div class="count">2</div>
+                <div class="cond-label">Critical</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activity Feed -->
+          <div class="ops-card activity-feed">
+            <div class="ops-card-header">
+              <div class="ops-card-title">Activity Stream</div>
+              <span class="ops-card-badge badge-live">Auto-Refresh</span>
+            </div>
+            <div class="feed-list">
+              <div class="feed-item">
+                <span class="feed-time">2:34 PM</span>
+                <span class="feed-dot" style="background: var(--red-soft);"></span>
+                <span class="feed-text">Case #1847 escalated to Critical — Lab B, assigned to J. Kim</span>
+              </div>
+              <div class="feed-item">
+                <span class="feed-time">2:18 PM</span>
+                <span class="feed-dot" style="background: var(--teal);"></span>
+                <span class="feed-text">3 cases resolved and closed by M. Rodriguez — Lab A capacity now 70%</span>
+              </div>
+              <div class="feed-item">
+                <span class="feed-time">1:52 PM</span>
+                <span class="feed-dot" style="background: var(--amber);"></span>
+                <span class="feed-text">Holding facility at 92% — supervisor notified for overflow planning</span>
+              </div>
+              <div class="feed-item">
+                <span class="feed-time">1:30 PM</span>
+                <span class="feed-dot" style="background: var(--accent);"></span>
+                <span class="feed-text">Workload rebalanced: 2 cases transferred from J. Kim → S. Patel</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ PROCESS ════════════════ -->
+<section class="section">
+  <div class="section-label">03 — The Process</div>
+  <h2>How I Built It</h2>
+  <p>Real-time systems have a different set of challenges than batch reporting. The data has to be fresh, the pipeline has to be resilient, and the interface has to be fast enough that people actually use it throughout the day.</p>
+
+  <div class="process-flow">
+    <div class="process-step">
+      <div class="step-number">Step 01</div>
+      <h4>Workflow Mapping</h4>
+      <p>Shadowed the team's daily operations to understand what decisions they made, when they made them, and what information they wished they had. This revealed the core data points: case status, technician assignments, facility capacity, and condition tracking.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-number">Step 02</div>
+      <h4>Data Architecture</h4>
+      <p>Designed a real-time data model in Azure SQL with event-driven updates. Every case status change, assignment update, and condition assessment flows into the system automatically — no manual entry required from technicians.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-number">Step 03</div>
+      <h4>Pipeline Engineering</h4>
+      <p>Built Python-based data pipelines that ingest data from multiple source systems with near-real-time refresh. Added data validation layers to catch anomalies before they hit the dashboard.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-number">Step 04</div>
+      <h4>Dashboard & Alerting</h4>
+      <p>Designed the operational dashboard in Power BI with live connection. Built in automatic alert thresholds — when capacity exceeds limits or conditions escalate, supervisors are notified immediately without having to watch the screen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ RESULTS ════════════════ -->
+<section class="section">
+  <div class="section-label">04 — The Results</div>
+  <h2>Measurable Impact</h2>
+
+  <div class="results-grid">
+    <div class="result-card">
+      <div class="result-number">100%</div>
+      <div class="result-unit">Visibility</div>
+      <div class="result-desc">From zero real-time insight to full operational visibility across all teams and facilities.</div>
+    </div>
+    <div class="result-card">
+      <div class="result-number">3x</div>
+      <div class="result-unit">Faster Response</div>
+      <div class="result-desc">Critical condition escalations detected and responded to 3x faster than paper-based monitoring.</div>
+    </div>
+    <div class="result-card">
+      <div class="result-number">40%</div>
+      <div class="result-unit">Better Balance</div>
+      <div class="result-desc">Workload imbalances reduced by 40% through data-driven assignment and proactive rebalancing.</div>
+    </div>
+    <div class="result-card">
+      <div class="result-number">Still</div>
+      <div class="result-unit">In Use Today</div>
+      <div class="result-desc">The system and documented processes I built are still the team's primary operational tool.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ TECH STACK ════════════════ -->
+<section class="section">
+  <div class="section-label">05 — Technical Stack</div>
+  <h2>What Powers It</h2>
+  <p>Chosen for reliability under real-time load and the team's ability to maintain it independently.</p>
+  <div class="tech-row">
+    <span class="tech-tag teal">Python</span>
+    <span class="tech-tag teal">SQL</span>
+    <span class="tech-tag blue">Azure SQL Database</span>
+    <span class="tech-tag blue">Azure Data Factory</span>
+    <span class="tech-tag teal">Power BI</span>
+    <span class="tech-tag blue">Git</span>
+  </div>
+</section>
+
+<!-- ════════════════ WRITTEN NARRATIVE ════════════════ -->
+<section class="narrative-section">
+  <div class="section-label">06 — The Full Story</div>
+  <h2>Written Case Study</h2>
+
+  <p><strong>The situation:</strong> A specialized research operations group was managing dozens of active cases across a team of technicians, multiple facilities, and a range of conditions that required constant monitoring. Despite the complexity of their daily operations, they had no centralized system to track any of it. Supervisors relied on verbal check-ins during the day and paper logs filed at the end of each shift. This meant every decision about workload distribution, case prioritization, and resource allocation was based on information that was hours old at best.</p>
+
+  <p><strong>The real risk wasn't inefficiency — it was invisibility.</strong> When you're managing live cases where conditions can change rapidly, stale data isn't just inconvenient — it's dangerous. A case that was stable in the morning might escalate by noon, but the supervisor wouldn't know until the next verbal update or end-of-day log. Meanwhile, workload imbalances went unnoticed: one technician might be managing twice the caseload of a colleague simply because no one had a clear picture of the distribution.</p>
+
+  <div class="pull-quote">
+    <p>"The goal wasn't a monitoring screen for managers to watch — it was an operational tool that changed how the team actually worked, every hour of every day."</p>
+  </div>
+
+  <p><strong>My approach:</strong> Before building anything, I spent time mapping the team's actual workflows — not what was documented, but what really happened on the ground. I watched how technicians tracked cases, how supervisors made assignment decisions, and where information gaps caused the most friction. This revealed four core data points the team needed in real time: case status, technician assignments, facility capacity, and condition tracking.</p>
+
+  <p>I designed the data architecture in Azure SQL with an event-driven model — every status change, assignment update, and condition assessment flowed into the system automatically. The key principle was <strong>zero additional data entry for technicians</strong>. If the system required extra manual work, the team wouldn't use it. The data had to flow naturally from their existing workflows.</p>
+
+  <p>The pipeline was built in Python with near-real-time refresh and data validation layers to catch anomalies before they reached the dashboard. The front end was a Power BI operational dashboard with live connection, designed for at-a-glance comprehension — not deep analysis. I built in automatic alert thresholds so supervisors didn't have to watch the screen constantly. When capacity limits were approaching or conditions escalated, notifications triggered automatically.</p>
+
+  <p><strong>The results:</strong> The team went from zero real-time operational visibility to a system they now use as their primary management tool. Critical conditions are identified and responded to 3x faster than under the paper-based system. Workload imbalances have been reduced by 40% because supervisors can see the distribution clearly and rebalance proactively rather than reactively. Perhaps most importantly, the system has enabled documented, data-backed process improvements that the team still references and builds upon today.</p>
+
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th>Metric</th>
+        <th>Before</th>
+        <th>After</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Operational visibility</td>
+        <td class="val-before">End-of-day paper logs</td>
+        <td class="val-after">Real-time, auto-refreshing</td>
+      </tr>
+      <tr>
+        <td>Condition escalation response</td>
+        <td class="val-before">Hours (next verbal check-in)</td>
+        <td class="val-after">Minutes (automatic alert)</td>
+      </tr>
+      <tr>
+        <td>Workload rebalancing</td>
+        <td class="val-before">Reactive, intuition-based</td>
+        <td class="val-after">Proactive, data-driven</td>
+      </tr>
+      <tr>
+        <td>Process documentation</td>
+        <td class="val-before">None</td>
+        <td class="val-after">Full historical tracking</td>
+      </tr>
+      <tr>
+        <td>System dependency</td>
+        <td class="val-before">N/A</td>
+        <td class="val-after">Independently maintained by team</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>I delivered comprehensive documentation and trained the team on both the dashboard usage and the underlying data pipeline. The system is fully self-sustaining — no ongoing dependency on me required.</p>
+</section>
+
+<!-- ════════════════ CTA ════════════════ -->
+<section class="cta-section">
+  <h2>Running Operations Without Real-Time Data?</h2>
+  <p>If your team is making decisions on stale information, let's fix that.</p>
+  <a href="#" class="cta-button">Get in Touch</a>
+</section>
+
+</body>
+</html>

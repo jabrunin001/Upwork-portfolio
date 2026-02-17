@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio: From Spreadsheet Chaos to Executive Clarity</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy-deep: #0a0e1a;
+  --navy-mid: #141b2d;
+  --navy-light: #1c2541;
+  --navy-surface: #182035;
+  --slate: #3a4a6b;
+  --silver: #8b95a8;
+  --pearl: #c8ced8;
+  --white: #f0f2f5;
+  --accent: #4a7cff;
+  --accent-dim: rgba(74,124,255,0.15);
+  --accent-glow: rgba(74,124,255,0.08);
+  --teal: #2dd4bf;
+  --teal-dim: rgba(45,212,191,0.12);
+  --red-soft: #ff6b6b;
+  --green-soft: #51cf66;
+  --amber: #ffc078;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--navy-deep);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.2s forwards;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.15;
+  color: var(--white);
+  max-width: 750px;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.4s forwards;
+}
+
+.hero-subtitle {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--silver);
+  max-width: 580px;
+  line-height: 1.8;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.6s forwards;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 40px;
+  margin-top: 48px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.8s forwards;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meta-item .label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+.meta-item .value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--pearl);
+}
+
+/* ── SECTIONS ── */
+.section {
+  padding: 80px 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.section h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-size: 32px;
+  margin-bottom: 24px;
+  color: var(--white);
+}
+
+.section p {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--silver);
+  max-width: 680px;
+  line-height: 1.85;
+  margin-bottom: 16px;
+}
+
+/* ── PROBLEM / SOLUTION CARDS ── */
+.split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 40px;
+}
+
+.card {
+  background: var(--navy-mid);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 14px;
+  padding: 36px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+
+.card.problem { border-left: 3px solid var(--red-soft); }
+.card.solution { border-left: 3px solid var(--green-soft); }
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.card.problem .card-icon { background: rgba(255,107,107,0.12); }
+.card.solution .card-icon { background: rgba(81,207,102,0.12); }
+
+.card h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--pearl);
+}
+
+.card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.card ul li {
+  font-size: 13px;
+  color: var(--silver);
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  padding-left: 16px;
+  position: relative;
+  line-height: 1.6;
+}
+
+.card.problem ul li::before {
+  content: '✕';
+  position: absolute;
+  left: 0;
+  color: var(--red-soft);
+  font-size: 10px;
+  top: 10px;
+}
+
+.card.solution ul li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--green-soft);
+  font-size: 12px;
+  top: 8px;
+}
+
+/* ── DASHBOARD MOCKUP ── */
+.dashboard-section {
+  padding: 80px 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.dashboard-frame {
+  background: var(--navy-surface);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-top: 40px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.4);
+}
+
+.dash-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  background: var(--navy-mid);
+}
+
+.dash-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dash-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--slate);
+}
+
+.dash-dots span:first-child { background: var(--red-soft); }
+.dash-dots span:nth-child(2) { background: var(--amber); }
+.dash-dots span:nth-child(3) { background: var(--green-soft); }
+
+.dash-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--slate);
+  letter-spacing: 2px;
+}
+
+.dash-body {
+  padding: 32px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto auto;
+  gap: 20px;
+}
+
+/* KPI Cards */
+.kpi {
+  background: var(--navy-mid);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.kpi-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--slate);
+  margin-bottom: 8px;
+}
+
+.kpi-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.kpi-change {
+  font-size: 11px;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.kpi-change.up { color: var(--green-soft); }
+.kpi-change.down { color: var(--red-soft); }
+
+/* Chart area */
+.chart-area {
+  grid-column: 1 / 3;
+  background: var(--navy-mid);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 10px;
+  padding: 24px;
+  min-height: 220px;
+  position: relative;
+}
+
+.chart-area .chart-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--slate);
+  margin-bottom: 20px;
+}
+
+/* SVG Bar Chart */
+.bar-chart {
+  width: 100%;
+  height: 160px;
+}
+
+/* Table area */
+.table-area {
+  grid-column: 3 / 5;
+  background: var(--navy-mid);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 10px;
+  padding: 24px;
+}
+
+.table-area .chart-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--slate);
+  margin-bottom: 16px;
+}
+
+.mini-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.mini-table th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--slate);
+  text-align: left;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.mini-table td {
+  font-size: 12px;
+  color: var(--silver);
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+.mini-table td:last-child { text-align: right; }
+
+.status-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.status-dot.active { background: var(--green-soft); }
+.status-dot.pending { background: var(--amber); }
+.status-dot.closed { background: var(--slate); }
+
+/* ── PROCESS FLOW ── */
+.process-flow {
+  display: flex;
+  gap: 0;
+  margin-top: 40px;
+  align-items: stretch;
+}
+
+.process-step {
+  flex: 1;
+  background: var(--navy-mid);
+  border: 1px solid rgba(255,255,255,0.04);
+  padding: 28px 24px;
+  position: relative;
+  transition: background 0.3s ease;
+}
+
+.process-step:first-child { border-radius: 12px 0 0 12px; }
+.process-step:last-child { border-radius: 0 12px 12px 0; }
+
+.process-step:hover { background: var(--navy-light); }
+
+.process-step::after {
+  content: '→';
+  position: absolute;
+  right: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent);
+  font-size: 16px;
+  z-index: 1;
+}
+
+.process-step:last-child::after { display: none; }
+
+.step-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--accent);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.process-step h4 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--pearl);
+  margin-bottom: 8px;
+}
+
+.process-step p {
+  font-size: 12px;
+  color: var(--slate);
+  line-height: 1.6;
+}
+
+/* ── RESULTS ── */
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.result-card {
+  background: var(--navy-mid);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 14px;
+  padding: 32px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.result-card:hover { transform: translateY(-3px); }
+
+.result-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.result-unit {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--slate);
+  margin-bottom: 12px;
+}
+
+.result-desc {
+  font-size: 13px;
+  color: var(--silver);
+  line-height: 1.6;
+}
+
+/* ── TECH STACK ── */
+.tech-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.tech-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 8px 16px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border-radius: 6px;
+  border: 1px solid rgba(74,124,255,0.15);
+}
+
+/* ── NARRATIVE ── */
+.narrative-section {
+  padding: 80px 60px;
+  max-width: 800px;
+  margin: 0 auto;
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+
+.narrative-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-size: 28px;
+  margin-bottom: 32px;
+  color: var(--white);
+}
+
+.narrative-section p {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--silver);
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+.narrative-section p strong {
+  color: var(--pearl);
+  font-weight: 500;
+}
+
+.pull-quote {
+  border-left: 3px solid var(--accent);
+  padding: 20px 28px;
+  margin: 36px 0;
+  background: var(--accent-glow);
+  border-radius: 0 10px 10px 0;
+}
+
+.pull-quote p {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--pearl);
+  font-style: italic;
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+/* ── CTA ── */
+.cta-section {
+  padding: 80px 60px;
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+
+.cta-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+
+.cta-section p {
+  font-size: 15px;
+  color: var(--silver);
+  margin-bottom: 32px;
+}
+
+.cta-button {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 16px 40px;
+  background: var(--accent);
+  color: var(--navy-deep);
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+  background: #6b96ff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(74,124,255,0.3);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .hero, .section, .dashboard-section, .narrative-section, .cta-section { padding: 60px 28px; }
+  .split-grid { grid-template-columns: 1fr; }
+  .dash-body { grid-template-columns: repeat(2, 1fr); }
+  .chart-area, .table-area { grid-column: 1 / -1; }
+  .results-grid { grid-template-columns: 1fr; }
+  .process-flow { flex-direction: column; }
+  .process-step { border-radius: 10px !important; }
+  .process-step::after { display: none; }
+  .hero-meta { flex-direction: column; gap: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════ HERO ════════════════ -->
+<section class="hero">
+  <div class="hero-label">Portfolio Case Study</div>
+  <h1>From Spreadsheet Chaos to Executive Clarity</h1>
+  <p class="hero-subtitle">How I replaced a multi-year, manual reporting process with an interactive dashboard that turned hours of data pulling into minutes of confident decision-making.</p>
+  <div class="hero-meta">
+    <div class="meta-item">
+      <span class="label">Industry</span>
+      <span class="value">Higher Education</span>
+    </div>
+    <div class="meta-item">
+      <span class="label">Focus</span>
+      <span class="value">Revenue & Grant Funding Analytics</span>
+    </div>
+    <div class="meta-item">
+      <span class="label">Tools</span>
+      <span class="value">SQL · Python · Tableau · Azure</span>
+    </div>
+    <div class="meta-item">
+      <span class="label">Timeline</span>
+      <span class="value">6 Weeks</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ PROBLEM / SOLUTION ════════════════ -->
+<section class="section">
+  <div class="section-label">01 — The Challenge</div>
+  <h2>The Data Was There. The Visibility Wasn't.</h2>
+  <p>Leadership needed to track revenue and grant funding across multiple fiscal years to make strategic resource allocation and funding decisions. But the data lived in disconnected spreadsheets maintained by different departments, each with its own formatting, naming conventions, and update cadence.</p>
+
+  <div class="split-grid">
+    <div class="card problem">
+      <div class="card-header">
+        <div class="card-icon">✕</div>
+        <h3>Before</h3>
+      </div>
+      <ul>
+        <li>Revenue and grant data scattered across 12+ spreadsheets owned by different teams</li>
+        <li>No single source of truth — leadership got different numbers depending on who they asked</li>
+        <li>Pulling a year-over-year comparison took 4–6 hours of manual work</li>
+        <li>Decisions delayed by days waiting for "the latest numbers"</li>
+        <li>No ability to drill into trends by department, funding source, or time period</li>
+      </ul>
+    </div>
+
+    <div class="card solution">
+      <div class="card-header">
+        <div class="card-icon">→</div>
+        <h3>After</h3>
+      </div>
+      <ul>
+        <li>Single interactive Tableau dashboard as the definitive source of truth</li>
+        <li>Year-over-year trends for both dollar values and volume visible instantly</li>
+        <li>Self-service filtering by department, funding type, and fiscal year</li>
+        <li>Automated data pipeline — no manual refresh needed</li>
+        <li>Leadership makes funding decisions in minutes, not days</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ DASHBOARD MOCKUP ════════════════ -->
+<section class="dashboard-section">
+  <div class="section-label">02 — The Solution</div>
+  <h2>What I Built</h2>
+
+  <div class="dashboard-frame">
+    <div class="dash-toolbar">
+      <div class="dash-dots"><span></span><span></span><span></span></div>
+      <div class="dash-title">Revenue & Grant Funding Dashboard — FY 2020–2024</div>
+      <div style="width: 46px;"></div>
+    </div>
+    <div class="dash-body">
+      <!-- KPI Row -->
+      <div class="kpi">
+        <div class="kpi-label">Total Revenue</div>
+        <div class="kpi-value">$47.2M</div>
+        <div class="kpi-change up">▲ 12.4% YoY</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Grant Awards</div>
+        <div class="kpi-value">$18.6M</div>
+        <div class="kpi-change up">▲ 8.7% YoY</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Active Grants</div>
+        <div class="kpi-value">142</div>
+        <div class="kpi-change up">▲ 23 new</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Avg Processing</div>
+        <div class="kpi-value">1.2 days</div>
+        <div class="kpi-change down">▼ from 6.8 days</div>
+      </div>
+
+      <!-- Bar Chart -->
+      <div class="chart-area">
+        <div class="chart-title">Revenue by Source — 5 Year Trend</div>
+        <svg class="bar-chart" viewBox="0 0 500 160" fill="none">
+          <!-- Grid lines -->
+          <line x1="40" y1="10" x2="490" y2="10" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+          <line x1="40" y1="50" x2="490" y2="50" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+          <line x1="40" y1="90" x2="490" y2="90" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+          <line x1="40" y1="130" x2="490" y2="130" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+          
+          <!-- Y-axis labels -->
+          <text x="32" y="14" font-family="JetBrains Mono" font-size="8" fill="#3a4a6b" text-anchor="end">$50M</text>
+          <text x="32" y="54" font-family="JetBrains Mono" font-size="8" fill="#3a4a6b" text-anchor="end">$37M</text>
+          <text x="32" y="94" font-family="JetBrains Mono" font-size="8" fill="#3a4a6b" text-anchor="end">$25M</text>
+          <text x="32" y="134" font-family="JetBrains Mono" font-size="8" fill="#3a4a6b" text-anchor="end">$12M</text>
+
+          <!-- FY2020 -->
+          <rect x="60" y="85" width="28" height="55" rx="3" fill="#4a7cff" opacity="0.6"/>
+          <rect x="92" y="100" width="28" height="40" rx="3" fill="#2dd4bf" opacity="0.5"/>
+          <text x="90" y="150" font-family="JetBrains Mono" font-size="8" fill="#3a4a6b" text-anchor="middle">FY20</text>
+
+          <!-- FY2021 -->
+          <rect x="148" y="75" width="28" height="65" rx="3" fill="#4a7cff" opacity="0.7"/>
+          <rect x="180" y="88" width="28" height="52" rx="3" fill="#2dd4bf" opacity="0.55"/>
+          <text x="178" y="150" font-family="JetBrains Mono" font-size="8" fill="#3a4a6b" text-anchor="middle">FY21</text>
+
+          <!-- FY2022 -->
+          <rect x="236" y="60" width="28" height="80" rx="3" fill="#4a7cff" opacity="0.8"/>
+          <rect x="268" y="78" width="28" height="62" rx="3" fill="#2dd4bf" opacity="0.6"/>
+          <text x="266" y="150" font-family="JetBrains Mono" font-size="8" fill="#3a4a6b" text-anchor="middle">FY22</text>
+
+          <!-- FY2023 -->
+          <rect x="324" y="45" width="28" height="95" rx="3" fill="#4a7cff" opacity="0.85"/>
+          <rect x="356" y="68" width="28" height="72" rx="3" fill="#2dd4bf" opacity="0.65"/>
+          <text x="354" y="150" font-family="JetBrains Mono" font-size="8" fill="#3a4a6b" text-anchor="middle">FY23</text>
+
+          <!-- FY2024 -->
+          <rect x="412" y="30" width="28" height="110" rx="3" fill="#4a7cff"/>
+          <rect x="444" y="55" width="28" height="85" rx="3" fill="#2dd4bf" opacity="0.7"/>
+          <text x="442" y="150" font-family="JetBrains Mono" font-size="8" fill="#3a4a6b" text-anchor="middle">FY24</text>
+
+          <!-- Legend -->
+          <rect x="380" y="3" width="10" height="10" rx="2" fill="#4a7cff"/>
+          <text x="395" y="11" font-family="JetBrains Mono" font-size="8" fill="#8b95a8">Tuition</text>
+          <rect x="435" y="3" width="10" height="10" rx="2" fill="#2dd4bf" opacity="0.7"/>
+          <text x="450" y="11" font-family="JetBrains Mono" font-size="8" fill="#8b95a8">Grants</text>
+        </svg>
+      </div>
+
+      <!-- Table -->
+      <div class="table-area">
+        <div class="chart-title">Top Grant Programs by Value</div>
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th>Program</th>
+              <th>Status</th>
+              <th style="text-align:right">Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Federal Research Initiative</td>
+              <td><span class="status-dot active"></span>Active</td>
+              <td>$4.2M</td>
+            </tr>
+            <tr>
+              <td>State STEM Partnership</td>
+              <td><span class="status-dot active"></span>Active</td>
+              <td>$3.1M</td>
+            </tr>
+            <tr>
+              <td>Community Health Grant</td>
+              <td><span class="status-dot active"></span>Active</td>
+              <td>$2.8M</td>
+            </tr>
+            <tr>
+              <td>Infrastructure Modernization</td>
+              <td><span class="status-dot pending"></span>Pending</td>
+              <td>$2.4M</td>
+            </tr>
+            <tr>
+              <td>Agricultural Extension</td>
+              <td><span class="status-dot closed"></span>Closing</td>
+              <td>$1.9M</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ PROCESS ════════════════ -->
+<section class="section">
+  <div class="section-label">03 — The Process</div>
+  <h2>How I Built It</h2>
+  <p>Every messy data problem follows the same pattern: scattered sources, inconsistent formats, and no automation. Here's the systematic approach I used to solve it.</p>
+
+  <div class="process-flow">
+    <div class="process-step">
+      <div class="step-number">Step 01</div>
+      <h4>Data Audit</h4>
+      <p>Mapped every spreadsheet, database, and manual report to understand what data existed and where it lived.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-number">Step 02</div>
+      <h4>Schema Design</h4>
+      <p>Designed a unified data model in Azure SQL that normalized naming conventions, fiscal year definitions, and funding categories.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-number">Step 03</div>
+      <h4>Pipeline Build</h4>
+      <p>Built automated ETL pipelines using Python and Azure Data Factory to pull, clean, and load data on a scheduled cadence.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-number">Step 04</div>
+      <h4>Dashboard</h4>
+      <p>Designed an interactive Tableau dashboard with executive-level KPIs, drill-down filters, and year-over-year comparison views.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-number">Step 05</div>
+      <h4>Documentation</h4>
+      <p>Delivered full documentation and trained the team so they could maintain and extend the system independently.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ RESULTS ════════════════ -->
+<section class="section">
+  <div class="section-label">04 — The Results</div>
+  <h2>Measurable Impact</h2>
+
+  <div class="results-grid">
+    <div class="result-card">
+      <div class="result-number">85%</div>
+      <div class="result-unit">Time Saved</div>
+      <div class="result-desc">Report generation went from 4–6 hours of manual work to under 30 minutes of dashboard interaction.</div>
+    </div>
+    <div class="result-card">
+      <div class="result-number">1</div>
+      <div class="result-unit">Source of Truth</div>
+      <div class="result-desc">Eliminated conflicting numbers across departments. Everyone now references the same live data.</div>
+    </div>
+    <div class="result-card">
+      <div class="result-number">5x</div>
+      <div class="result-unit">Faster Decisions</div>
+      <div class="result-desc">Funding and resource allocation decisions that took days now happen in the same meeting.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ TECH STACK ════════════════ -->
+<section class="section">
+  <div class="section-label">05 — Technical Stack</div>
+  <h2>What Powers It</h2>
+  <p>Every tool was chosen for a specific reason — reliability, scalability, and the ability for the client's team to maintain it without me.</p>
+  <div class="tech-row">
+    <span class="tech-tag">Python</span>
+    <span class="tech-tag">SQL</span>
+    <span class="tech-tag">Azure Data Factory</span>
+    <span class="tech-tag">Azure SQL Database</span>
+    <span class="tech-tag">Tableau</span>
+    <span class="tech-tag">Git</span>
+  </div>
+</section>
+
+<!-- ════════════════ WRITTEN NARRATIVE ════════════════ -->
+<section class="narrative-section">
+  <div class="section-label">06 — The Full Story</div>
+  <h2>Written Case Study</h2>
+
+  <p><strong>The situation:</strong> A university's leadership team needed visibility into revenue streams and grant funding across multiple fiscal years. They were making million-dollar resource allocation decisions, but the data they relied on was fragmented across more than a dozen spreadsheets maintained by different departments. Each department used different naming conventions, different fiscal year cutoffs, and updated on different schedules. When leadership asked for year-over-year comparisons, someone had to manually pull data from multiple sources, reconcile discrepancies, and build a fresh report from scratch. This process took 4–6 hours — and the numbers were often questioned because different departments would report different totals for the same metric.</p>
+
+  <p><strong>The core problem wasn't the data — it was the infrastructure.</strong> The raw information existed. Revenue numbers, grant awards, funding sources, department allocations — all of it was being tracked. But it was trapped in silos with no connective tissue between them. There was no single schema, no automated pipeline, and no unified view. Leadership was essentially flying blind between quarterly manual reports.</p>
+
+  <div class="pull-quote">
+    <p>"The goal wasn't just a pretty dashboard. It was eliminating the 4–6 hour manual process entirely and giving leadership a live, trustworthy view they could act on immediately."</p>
+  </div>
+
+  <p><strong>My approach:</strong> I started with a full data audit — mapping every spreadsheet, every data source, every manual handoff point. This revealed the root cause: 12+ disconnected files with inconsistent schemas feeding into an ad-hoc reporting process with no automation. From there, I designed a unified data model in Azure SQL that standardized naming conventions, fiscal year boundaries, and funding categories across all sources. I built automated ETL pipelines using Python and Azure Data Factory to ingest, clean, and load data on a daily schedule — eliminating manual data pulling entirely.</p>
+
+  <p>The front end was an interactive Tableau dashboard designed for executive consumption. The key design principle was <strong>self-service</strong>: leadership could filter by department, funding source, fiscal year, and time period without asking anyone to pull a custom report. Year-over-year comparisons for both dollar values and volume were available instantly. Every KPI was defined with clear methodology documentation so there would never be ambiguity about what the numbers meant.</p>
+
+  <p><strong>The results:</strong> Report generation time dropped by 85%. The "which numbers are right?" problem disappeared because there was now a single source of truth. Most importantly, funding and resource allocation decisions that previously took days — waiting for someone to build a report — now happened in the same meeting. Leadership had the data in front of them, live, and could drill into whatever they needed on the spot.</p>
+
+  <p>I also delivered comprehensive documentation and trained the internal team on maintaining the pipeline and dashboard. The system they're using today is the system I built — no ongoing dependency on me required.</p>
+</section>
+
+<!-- ════════════════ CTA ════════════════ -->
+<section class="cta-section">
+  <h2>Have a Similar Challenge?</h2>
+  <p>If your team is buried in spreadsheets or your reporting process feels stuck in 2015, let's talk.</p>
+  <a href="#" class="cta-button">Get in Touch</a>
+</section>
+
+</body>
+</html>
